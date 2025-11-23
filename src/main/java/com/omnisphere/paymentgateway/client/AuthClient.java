@@ -10,7 +10,7 @@ public class AuthClient {
 
     public String fetchAuth(String id) {
         return client.get()
-                .uri("/auth/" + id)
+                .uri("/v2/auth/" + id)
                 .retrieve()
                 .bodyToMono(String.class)
                 .block();

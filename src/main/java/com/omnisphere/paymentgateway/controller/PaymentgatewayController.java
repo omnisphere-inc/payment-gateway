@@ -3,7 +3,7 @@ package com.omnisphere.paymentgateway.controller;
 import org.springframework.web.bind.annotation.*;
 import com.omnisphere.paymentgateway.client.AuthClient;
 @RestController
-@RequestMapping("/paymentgateway")
+@RequestMapping("/v2")
 public class PaymentgatewayController {
     private final AuthClient authClient;
     public PaymentgatewayController(AuthClient authClient) {
@@ -12,6 +12,6 @@ public class PaymentgatewayController {
 
     @GetMapping("/{id}")
     public String getPaymentgateway(@PathVariable String id) {
-        String authData = authClient.fetchAuth(id);        return "payment-gateway data for ID: " + id;
+        String authData = authClient.fetchAuth(id);        return "{"broken":true,"id":"" + id + ""}";
     }
 }
